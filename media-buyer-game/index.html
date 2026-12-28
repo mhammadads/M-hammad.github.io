@@ -193,7 +193,7 @@ if(r.repBreak)h+='<p class="mb-muted">أتعابك وخدماتك ومكافأت
 return h;
 }
 function render(){
-var h='<h2>ميديا باير: أول 30 يوم</h2><p class="mb-muted">10 عملاء كل يوم، اختار 3، وحقق أقصى نتيجة لهدف كل عميل.</p>';
+var h='<h2>ميديا باير: أول 30 يوم</h2><p class="mb-muted">إصدار 0.00.000</p><p class="mb-muted">10 عملاء كل يوم، اختار 3، وحقق أقصى نتيجة لهدف كل عميل.</p>';
 h+='<div class="mb-grid"><div class="mb-stat"><span class="mb-muted">اليوم</span><b>'+Math.min(S.day,30)+' / 30</b></div><div class="mb-stat"><span class="mb-muted">الكاش</span><b>'+money(S.cash)+'</b></div><div class="mb-stat"><span class="mb-muted">السمعة</span><b>'+S.rep+'</b></div></div>';
 h+='<div class="mb-row"><span>الكاش المتاح (مع حد ائتماني من سمعتك)</span><b>'+money(availableCash())+'</b></div><div class="mb-row"><span>شركتك</span><b>'+companyLevel()+' — '+services().length+' خدمة إضافية</b></div>';
 h+='<button class="mb-btn" id="mb-company" style="text-align:center">'+(S.showCompany?"اخفي شركتك وتطويرها":"شركتك: موظفين وأجهزة ومعدات وخدمات إضافية")+'</button>';
