@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة ميديا باير: أول 30 يوم</title>
+<style>:root{--hatch-widget-bg:#0f172a;--hatch-widget-surface:#1e293b;--hatch-widget-surface-muted:#334155;--hatch-widget-text:#f1f5f9;--hatch-widget-muted:#94a3b8;--hatch-widget-border:#475569;--hatch-widget-accent:#38bdf8;--hatch-widget-on-accent:#082f49;--hatch-widget-shadow:0 4px 16px rgba(0,0,0,.35)}body{margin:0;background:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}</style>
+</head>
+<body>
+<div dir="rtl" lang="ar" style="box-sizing:border-box;font-family:inherit;color:var(--hatch-widget-text);background:var(--hatch-widget-bg);padding:14px;max-width:560px;margin:auto">
+<style>
+*{box-sizing:border-box}.mb-card{background:var(--hatch-widget-surface);border:1px solid var(--hatch-widget-border);border-radius:16px;padding:14px;margin:10px 0;box-shadow:var(--hatch-widget-shadow)}
+.mb-btn{display:block;width:100%;text-align:right;background:var(--hatch-widget-surface);color:var(--hatch-widget-text);border:1px solid var(--hatch-widget-border);border-radius:12px;padding:12px;margin:8px 0;font:inherit;cursor:pointer}
+.mb-btn.sel{border-color:var(--hatch-widget-accent);outline:3px solid var(--hatch-widget-accent);background:var(--hatch-widget-surface-muted);font-weight:700}
+.mb-main{background:var(--hatch-widget-accent);color:var(--hatch-widget-on-accent);border:none;text-align:center;font-weight:700}
+.mb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mb-stat{background:var(--hatch-widget-surface-muted);border-radius:12px;padding:10px;text-align:center}
+.mb-stat b{display:block;font-size:18px}.mb-muted{color:var(--hatch-widget-muted);font-size:13px}.mb-row{display:block;padding:6px 0;border-bottom:1px solid var(--hatch-widget-border);line-height:1.7}.mb-row b{display:block;font-size:15px}
+.mb-row span:first-child{color:var(--hatch-widget-muted)}h2{margin:4px 0}h3{margin:12px 0 4px}ul{margin:6px 0;padding-right:20px}li{margin:5px 0}
+.mb-bar{height:12px;border-radius:8px;background:var(--hatch-widget-surface-muted);overflow:hidden;margin:8px 0}.mb-fill{height:100%;background:var(--hatch-widget-accent)}
+</style>
+<div id="mb-app"></div>
+<script>
+(function(){
+var CLIENTS=[
+{name:"متجر كوتشي",product:"كوتشي رياضي بسعر واضح وعرض توصيل",price:300,cost:170,fee:150,demand:1.15,cpm:55,audience:"شباب 18-34 بيهتموا بالرياضة والجري",area:"المحلة والمدن القريبة",goal:"طلبات شراء",targetOrders:14,targetRoas:2.5,budgetHint:1000,strength:"السعر والعرض واضحين، والمنتج شكله بيبان في الحركة",problem:"إعلان الصورة اللي فات جاب تفاعل من غير طلبات كفاية",best:{platform:"tiktok",creative:"reel",target:"interest",objective:"sales"}},
+{name:"مطعم محلي",product:"وجبة عائلية للطلب في نفس اليوم",price:250,cost:130,fee:100,demand:1.0,cpm:40,audience:"أسر قريبة من المطعم بتدور على أكل جاهز",area:"حي المطعم والمناطق اللي حواليه",goal:"طلبات رسائل سريعة",targetOrders:16,targetRoas:2.2,budgetHint:1000,strength:"الطلب سريع والسعر مناسب للأسرة",problem:"العميل بيخسر لو الإعلان وصل لناس بعيدة عن منطقة التوصيل",best:{platform:"whatsapp",creative:"reel",target:"interest",objective:"msg"}},
+{name:"محل مستحضرات",product:"منتج عناية بالبشرة",price:450,cost:220,fee:200,demand:1.1,cpm:70,audience:"بنات وسيدات بيهتموا بالعناية والتجارب الحقيقية",area:"كل مصر، شحن للمحافظات",goal:"طلبات شراء بثقة",targetOrders:10,targetRoas:2.4,budgetHint:1000,strength:"في عميلات جربوا المنتج ومستعدين يحكوا تجربتهم",problem:"الجمهور مش بيصدق التصميمات الدعائية بسرعة",best:{platform:"instagram",creative:"ugc",target:"interest",objective:"sales"}},
+{name:"كورس أونلاين",product:"كورس تسويق للمبتدئين",price:900,cost:150,fee:250,demand:0.55,cpm:90,audience:"مهتمين بالتسويق والشغل الحر، وعندهم قائمة متابعين سابقة",area:"كل مصر والوطن العربي",goal:"اشتراكات مدفوعة",targetOrders:6,targetRoas:3,budgetHint:2000,strength:"عنده جمهور سابق يعرفه ويثق فيه",problem:"السعر عالي، والجمهور البارد بيحتاج وقت وثقة قبل الشراء",best:{platform:"google",creative:"ugc",target:"lookalike",objective:"sales"}},
+{name:"عيادة أسنان",product:"تنظيف وتلميع أسنان",price:600,cost:200,fee:250,demand:2.4,cpm:85,audience:"سكان المدينة اللي عندهم اهتمام بصحة الأسنان",area:"المدينة نفسها فقط",goal:"حجوزات مؤكدة",targetOrders:7,targetRoas:2.6,budgetHint:1000,strength:"العرض محدد وسعره معروف قبل الحجز",problem:"أي وصول بره المدينة مالوش قيمة للعيادة",best:{platform:"google",creative:"img",target:"interest",objective:"msg"}},
+{name:"محل مفروشات",product:"طقم سرير قطن",price:800,cost:420,fee:200,demand:1.3,cpm:65,audience:"عرايس وأسر بتجهز البيت وبتقارن الخامة والسعر",area:"كل مصر، شحن للمحافظات",goal:"طلبات شراء",targetOrders:4,targetRoas:2.4,budgetHint:1000,strength:"الخامة والمقاس والسعر مكتوبين بوضوح",problem:"العميل بيقارن كتير قبل ما يطلب، والمحتوى الضعيف بيضيعه",best:{platform:"facebook",creative:"img",target:"broad",objective:"sales"}},
+{name:"خدمة توصيل",product:"توصيل طلبات داخل المدينة",price:60,cost:35,fee:100,demand:7.5,cpm:35,audience:"أصحاب محلات وأهالي بيطلبوا توصيل سريع",area:"داخل المدينة فقط",goal:"طلبات توصيل كتير",targetOrders:38,targetRoas:2,budgetHint:500,strength:"السعر صغير والحاجة يومية",problem:"هامش الربح صغير، فتكلفة الطلب لازم تفضل قليلة",best:{platform:"whatsapp",creative:"img",target:"broad",objective:"msg"}},
+{name:"براند ملابس",product:"تيشيرت صيفي",price:350,cost:180,fee:200,demand:1.7,cpm:60,audience:"شباب بيحبوا الترند واللبس الكاجوال",area:"كل مصر، شحن للمحافظات",goal:"طلبات شراء",targetOrders:13,targetRoas:2.5,budgetHint:1000,strength:"المنتج شكله حلو وهو ملبوس وبيتحرك",problem:"الصورة الثابتة ما بتبينش الخامة ولا المقاس على الجسم",best:{platform:"instagram",creative:"reel",target:"broad",objective:"sales"}},
+{name:"محل موبايلات",product:"موبايل اقتصادي بالتقسيط",price:6000,cost:5000,fee:300,demand:0.6,cpm:110,audience:"شباب بيدوروا على موبايل جديد وبيقارنوا القسط",area:"المدينة والمدن القريبة",goal:"طلبات تقسيط مؤهلة",targetOrders:3,targetRoas:4,budgetHint:2000,strength:"القسط الشهري واضح ومن غير مقدم",problem:"ناس كتير بتسأل ومش مؤهلة للتقسيط",best:{platform:"facebook",creative:"img",target:"interest",objective:"msg"}},
+{name:"صالون تجميل",product:"باقة شعر وبشرة",price:700,cost:250,fee:200,demand:0.8,cpm:75,audience:"سيدات قريبات من الصالون بيهتموا بالمناسبات",area:"حي الصالون والمناطق القريبة",goal:"حجوزات مؤكدة",targetOrders:8,targetRoas:2.6,budgetHint:1000,strength:"صور قبل وبعد حقيقية من شغل الصالون",problem:"المواعيد محدودة في الويك إند",best:{platform:"instagram",creative:"ugc",target:"interest",objective:"msg"}},
+{name:"جيم محلي",product:"اشتراك شهري",price:500,cost:120,fee:200,demand:0.75,cpm:60,audience:"شباب قريبين من الجيم عايزين يبدأوا تمرين",area:"حي الجيم والمناطق القريبة",goal:"اشتراكات جديدة",targetOrders:10,targetRoas:2.8,budgetHint:1000,strength:"أول حصة تجريبية مجانية",problem:"الناس بتسأل وبتأجل البداية",best:{platform:"tiktok",creative:"reel",target:"interest",objective:"msg"}},
+{name:"محل هدايا",product:"بوكس هدية جاهز",price:650,cost:350,fee:200,demand:1.3,cpm:65,audience:"ناس عندها مناسبة قريبة وبيدوروا على هدية سريعة",area:"كل مصر، شحن سريع",goal:"طلبات شراء",targetOrders:9,targetRoas:2.5,budgetHint:1000,strength:"التغليف شكله حلو والتوصيل في نفس اليوم داخل المدينة",problem:"الطلب مرتبط بالمناسبات وبيقل بعدها",best:{platform:"instagram",creative:"reel",target:"broad",objective:"sales"}},
+{name:"أكاديمية أطفال",product:"كورس برمجة للأطفال",price:1200,cost:300,fee:250,demand:0.4,cpm:95,audience:"أولياء أمور بيهتموا بمهارات أولادهم",area:"كل مصر، أونلاين",goal:"تسجيلات مدفوعة",targetOrders:5,targetRoas:3.2,budgetHint:2000,strength:"حصة تجريبية وشهادات من أولياء أمور",problem:"ولي الأمر بيحتاج ثقة ووقت قبل الدفع",best:{platform:"facebook",creative:"ugc",target:"lookalike",objective:"sales"}},
+{name:"معرض أثاث",product:"ركنة مودرن",price:18000,cost:13000,fee:400,demand:0.35,cpm:130,audience:"عرايس وأسر بتفرش شقة وبتقارن المعارض",area:"المدينة والمحافظة",goal:"زيارات معرض جادة",targetOrders:2,targetRoas:5,budgetHint:3000,strength:"معاينة على الطبيعة وتقسيط بنكي",problem:"قرار الشراء كبير وبياخد وقت ومقارنات",best:{platform:"google",creative:"img",target:"interest",objective:"msg"}}];
+var CREATIVE=[{id:"img",name:"صورة تصميم",cost:0,ctr:0.009,note:"مجاني. ينفع لما السعر والعرض واضحين ومش محتاج شرح"},
+{id:"reel",name:"فيديو قصير",cost:200,ctr:0.016,note:"تكلفة 200. ينفع للمنتج اللي شكله أو حركته بتبيع"},
+{id:"ugc",name:"تجربة عميل حقيقية",cost:400,ctr:0.022,note:"تكلفة 400. ينفع لما الثقة هي العائق قبل الشراء"}];
+var TARGET=[{id:"broad",name:"جمهور واسع",cpm:0.8,conv:0.75,note:"وصول أرخص. ينفع للمنتج العام والسعر الصغير"},
+{id:"interest",name:"اهتمامات دقيقة",cpm:1.15,conv:1.15,note:"توازن. ينفع للجمهور المحلي أو الاهتمام الواضح"},
+{id:"lookalike",name:"جمهور مشابه",cpm:1.4,conv:1.45,note:"أغلى. ينفع لو العميل عنده جمهور سابق يثق فيه"}];
+var OBJECTIVE=[{id:"msg",name:"رسائل",conv:1.2,note:"ينفع للطلب السريع والحجز والسعر الصغير"},
+{id:"sales",name:"مبيعات",conv:1.0,note:"ينفع للمتجر والمنتج الواضح والسعر المتوسط أو العالي"},
+{id:"traffic",name:"زيارات",conv:0.55,note:"نقرات كتير ومبيعات أقل. نادرًا ما يحقق هدف عميل بيبيع"}];
+
+var PLATFORMS=[{id:"facebook",name:"فيسبوك",cpm:1,ctr:1,conv:1,note:"عائلات وجمهور محلي ورسائل. قوي للخدمات والمحلات القريبة"},
+{id:"instagram",name:"إنستجرام",cpm:1.15,ctr:1.2,conv:1.05,note:"منتج شكله بيبيع وجمهور شاب. قوي للجمال والملابس والهدايا"},
+{id:"tiktok",name:"تيك توك",cpm:0.75,ctr:1.5,conv:0.8,note:"وصول رخيص وترند وشباب. قوي للسعر الصغير والشراء السريع"},
+{id:"google",name:"بحث جوجل",cpm:1.6,ctr:0.9,conv:1.5,note:"ناس بتدور بنفسها نيتها عالية. قوي للخدمات والقرارات الكبيرة"},
+{id:"whatsapp",name:"إعلانات واتساب",cpm:1.05,ctr:1.1,conv:1.25,note:"طلب وحجز سريع بمحادثة. قوي للمطاعم والتوصيل والمحلي"}];
+var CHALLENGES=[
+{id:"stock",name:"مخزون محدود",desc:"المخزون يكفي حوالي 130% من المستهدف بس، فالميزانية الزيادة هتضيع بعد نفاد المخزون."},
+{id:"cod",name:"رفض الاستلام عند التوصيل",desc:"حوالي 20% من الطلبات بترجع عند التوصيل، فالمبيعات الحقيقية أقل من الطلبات."},
+{id:"slowreply",name:"تأخر الرد على الرسائل",desc:"فريق العميل بيرد متأخر، فهدف الرسائل بيخسر جزء من العملاء إلا لو الوجهة واتساب مباشرة."},
+{id:"landing",name:"صفحة شراء ضعيفة",desc:"صفحة الشراء بطيئة ومش واضحة، فهدف المبيعات بيخسر جزء من التحويل."},
+{id:"auction",name:"منافس قوي في المزاد",desc:"منافس بيصرف بقوة على نفس الجمهور، فتكلفة الوصول أعلى من المعتاد."},
+{id:"season",name:"موسم ذروة",desc:"الطلب عالي الموسم ده، بس المنافسة على الإعلان أعلى كمان."},
+{id:"reviews",name:"تقييمات ضعيفة",desc:"تقييمات العميل ضعيفة، والجمهور محتاج تجربة حقيقية تطمنه قبل الشراء."},
+{id:"narrowarea",name:"منطقة توصيل ضيقة",desc:"التوصيل لمنطقة صغيرة بس، والاستهداف الواسع هيهدر الميزانية براها."}];
+
+var UPGRADES=[
+{id:"reply_staff",cat:"موظفين",name:"موظف رد على الرسائل",cost:1500,salary:100,service:"إدارة رسائل العملاء",serviceFee:60,note:"يلغي عقوبة تأخر الرد، ويفتح خدمة إدارة الرسائل"},
+{id:"designer",cat:"موظفين",name:"مصمم محتوى",cost:2500,salary:150,service:"تصميم بوستات وهوية",serviceFee:70,note:"تكلفة المحتوى أقل 50%، ويفتح خدمة التصميم"},
+{id:"editor",cat:"موظفين",name:"مصور ومونتير",cost:3500,salary:200,service:"مونتاج ريلز",serviceFee:80,note:"نقر الفيديو أعلى 20%، ويفتح خدمة مونتاج الريلز"},
+{id:"analyst",cat:"موظفين",name:"محلل بيانات ومنافسين",cost:4000,salary:200,service:"تحليل منافسين",serviceFee:70,note:"يكشف تلميح المنصة الأنسب في البريف، وتحويل أعلى 5%"},
+{id:"account_mgr",cat:"موظفين",name:"مدير حسابات",cost:6000,salary:250,service:"إدارة حساب العميل كاملة",serviceFee:100,note:"خسارة السمعة أقل، وأتعاب أعلى 10%"},
+{id:"laptop",cat:"أجهزة",name:"لابتوب قوي",cost:6000,salary:0,service:"صفحة هبوط للعميل",serviceFee:100,note:"تنفيذ أسرع وتحويل أعلى 5%، ويفتح خدمة صفحات الهبوط"},
+{id:"phone_cam",cat:"معدات تصوير",name:"موبايل تصوير احترافي",cost:8000,salary:0,service:"تصوير منتجات بالموبايل",serviceFee:80,note:"نقر الفيديو والتجربة أعلى 15%"},
+{id:"camera_kit",cat:"معدات تصوير",name:"كاميرا وإضاءة وميكروفون",cost:12000,salary:0,service:"تصوير منتجات احترافي",serviceFee:120,note:"نقر المحتوى أعلى 25%، وخدمة تصوير أغلى"},
+{id:"tracking",cat:"أجهزة وأدوات",name:"أدوات تتبع وتحليل",cost:5000,salary:0,service:"تقارير أداء مفصلة",serviceFee:60,note:"تحويل أعلى 10% من قراءة البيانات صح"},
+{id:"studio",cat:"معدات تصوير",name:"استوديو تصوير صغير",cost:20000,salary:0,service:"جلسات تصوير للبراندات",serviceFee:175,note:"سمعة +5 عند الشراء، وتكلفة محتوى أقل 30%"},
+{id:"office",cat:"الشركة",name:"مكتب للشركة",cost:15000,salary:0,service:"اجتماعات وعروض للعملاء الكبار",serviceFee:80,note:"سمعة +5 عند الشراء، وأتعاب أعلى 10%"}];
+function owned(id){return !!(S.owned&&S.owned[id]);}
+function salaries(){return UPGRADES.filter(function(u){return owned(u.id);}).reduce(function(a,u){return a+u.salary;},0);}
+function services(){return UPGRADES.filter(function(u){return owned(u.id);});}
+function serviceIncome(){return services().reduce(function(a,u){return a+u.serviceFee;},0);}
+function creditLimit(){return Math.min(2000,S.rep*20);}
+function availableCash(){return S.cash+creditLimit();}
+function companyLevel(){var n=services().length;if(S.rep>=80&&n>=6)return"شركة تسويق متكاملة";if(S.rep>=65&&n>=3)return"وكالة نامية";if(n>=1)return"وكالة صغيرة";return"فريلانسر";}
+function playerScore(){return Math.round(S.cash+S.rep*120+services().length*1500+S.seasonPoints*10);}
+var RIVALS=[{name:"وكالة النيل",base:9000,growth:650},{name:"ميديا برو",base:7500,growth:580},{name:"إعلانك عندنا",base:6000,growth:520},{name:"وكالة الشباب",base:4500,growth:470},{name:"تسويق بلس",base:3500,growth:420}];
+function leaderboard(){
+ var rows=RIVALS.map(function(r){return{name:r.name,score:r.base+r.growth*(S.day-1),you:false};});
+ rows.push({name:"شركتك",score:playerScore(),you:true});
+ rows.sort(function(a,b){return b.score-a.score;});
+ return rows;
+}
+function companyHtml(){
+ var h='<div class="mb-card"><h3>شركتك: '+companyLevel()+'</h3>'+
+ '<div class="mb-row"><span>نقاط السمعة</span><b>'+S.rep+'</b></div>'+
+ '<div class="mb-row"><span>الكاش</span><b>'+money(S.cash)+'</b></div>'+
+ '<div class="mb-row"><span>حد ائتماني من سمعتك</span><b>'+money(creditLimit())+'</b></div>'+
+ '<div class="mb-row"><span>الكاش المتاح للصرف</span><b>'+money(availableCash())+'</b></div>'+
+ '<div class="mb-row"><span>مرتبات يومية</span><b>'+money(salaries())+'</b></div>'+
+ '<div class="mb-row"><span>خدمات إضافية تميزك</span><b>'+services().length+' خدمة، دخلها '+money(serviceIncome())+' في الحملة</b></div>'+
+ '<p class="mb-muted">كل قرار بيحدد نقاط سمعتك وكاشك المتاح. طور شركتك بموظفين وأجهزة ومعدات تصوير عشان تتميز بخدمات إضافية العملاء يدفعوا مقابلها، وده أساس مرحلة الأونلاين والمنافسة بين الشركات لاحقًا.</p>';
+ var cats={};UPGRADES.forEach(function(u){(cats[u.cat]=cats[u.cat]||[]).push(u);});
+ Object.keys(cats).forEach(function(cat){
+  h+='<h3>'+cat+'</h3>';
+  cats[cat].forEach(function(u){
+   if(owned(u.id)){h+='<div class="mb-row"><span>'+u.name+'</span><b>عندك — خدمة: '+u.service+'</b></div>';}
+   else{h+='<button class="mb-btn" data-buy="'+u.id+'" '+(availableCash()>=u.cost?'':'disabled style="opacity:.45"')+'><b>'+u.name+' — '+money(u.cost)+'</b>'+(u.salary?'<br><span class="mb-muted">مرتب '+money(u.salary)+' في اليوم</span>':'')+'<br><span class="mb-muted">'+u.note+'. خدمة إضافية: '+u.service+' بدخل '+money(u.serviceFee)+' في الحملة.</span></button>';}
+  });
+ });
+ h+='<h3>ترتيب الشركات — نموذج مرحلة الأونلاين</h3><p class="mb-muted">دلوقتي الترتيب محلي للتجربة، وفي مرحلة الأونلاين هيبقى ضد لاعبين حقيقيين وشركاتهم في مواسم وتحديات.</p>';
+ leaderboard().forEach(function(r,i){h+='<div class="mb-row"><span>'+(i+1)+'. '+r.name+(r.you?" (إنت)":"")+'</span><b>'+fmt(r.score)+' نقطة</b></div>';});
+ h+='</div>';
+ return h;
+}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function durationFor(vip){if(vip==="high")return pick([3,3,4,5]);if(vip==="low")return pick([1,1,2]);return pick([1,1,2,2,3,3,5]);}
+function offers(day,rep){
+ var pool=CLIENTS.slice().sort(function(){return Math.random()-0.5;}).slice(0,10);
+ var highIdx=Math.floor(Math.random()*10);
+ var lowPool=pool.map(function(c,i){return i;}).filter(function(i){return i!==highIdx&&pool[i].budgetHint<=1000;});
+ var lowIdx=lowPool[Math.floor(Math.random()*lowPool.length)];
+ var vipKeys=[highIdx,lowIdx];
+ return pool.map(function(base,i){
+  var c=JSON.parse(JSON.stringify(base));
+  c.fee=Math.round(c.fee*(1+rep/200+day/100)/50)*50;
+  c.challenge=pick(CHALLENGES);
+  c.vip=i==vipKeys[0]?"high":i==vipKeys[1]?"low":null;
+  c.duration=durationFor(c.vip);
+  if(c.vip==="high"){c.fee=Math.round(c.fee*1.8/50)*50;c.budgetHint=c.budgetHint*2;c.cpm=Math.round(c.cpm*1.25);c.demand*=0.9;c.targetOrders=Math.round(c.targetOrders*1.6);
+   c.challenge={id:"viphigh",name:"عميل مهم: ميزانية عالية واستهداف صعب",desc:"ميزانية كبيرة وأتعاب عالية، بس الجمهور ضيق وغالي والمنافسة شرسة. الاستهداف الغلط هيحرق الميزانية بسرعة."};}
+  if(c.vip==="low"){c.fee=Math.round(c.fee*1.25/50)*50;c.budgetHint=pick([300,500]);c.targetRoas=Math.round((c.targetRoas+0.8)*10)/10;c.targetOrders=Math.max(2,Math.round(c.targetOrders*0.6));
+   c.challenge={id:"viplow",name:"عميل مهم: ميزانية قليلة وتحدي كفاءة",desc:"الميزانية صغيرة والمستهدف عالي. لازم تكلفة طلب قليلة: منصة رخيصة مناسبة ومحتوى ما يكلفكش كتير."};}
+  c.campaignFee=Math.round(c.fee*(1+0.15*(c.duration-1))/50)*50;
+  c.campaignFee=Math.min(c.campaignFee,Math.round(c.budgetHint*c.duration*(c.vip==="low"?0.35:0.4)));
+  c.targetRoas=Math.round(c.targetOrders*c.price/c.budgetHint*0.75*10)/10;
+  c.targetTotal=c.targetOrders*c.duration;
+  return c;
+ });
+}
+function fresh(){return{version:4,day:1,cash:500,rep:50,phase:"select",showHelp:true,offers:offers(1,50),selected:[],queue:[],current:0,platform:"facebook",budget:1000,creative:"reel",target:"interest",objective:"msg",result:null,running:[],matured:[],dayLedger:{fees:0,bonus:0,creative:0},dayResults:[],totalOrders:0,totalRevenue:0,totalClientProfit:0,owned:{},showCompany:false,seasonPoints:0,rev:0,openCamp:-1};}
+var RESUME={"version": 4, "rev": 400, "day": 3, "cash": 1713, "rep": 49, "phase": "review", "showHelp": false, "showCompany": false, "offers": [], "selected": [], "queue": [], "current": 0, "platform": "whatsapp", "budget": 3000, "creative": "reel", "target": "interest", "objective": "msg", "result": null, "running": [{"client": {"name": "جيم محلي", "product": "اشتراك شهري", "price": 500, "cost": 120, "fee": 1750, "campaignFee": 3850, "demand": 0.8075, "cpm": 81, "audience": "شباب قريبين من الجيم عايزين يبدأوا تمرين", "area": "حي الجيم والمناطق القريبة", "goal": "اشتراكات جديدة", "targetOrders": 16, "targetTotal": 80, "targetRoas": 2.8, "budgetHint": 3000, "strength": "أول حصة تجريبية مجانية", "problem": "الناس بتسأل وبتأجل البداية", "best": {"platform": "tiktok", "creative": "reel", "target": "interest", "objective": "msg"}, "challenge": {"id": "viphigh", "name": "عميل مهم: ميزانية عالية واستهداف صعب", "desc": "ميزانية كبيرة وأتعاب عالية، بس الجمهور ضيق وغالي والمنافسة شرسة. الاستهداف الغلط هيحرق الميزانية بسرعة."}, "vip": "high", "duration": 5}, "platform": "whatsapp", "creative": "reel", "target": "interest", "objective": "msg", "dailyBudget": 3000, "creativeCost": 200, "startDay": 2, "maturityDay": 6, "action": "keep", "scaledDays": 0, "series": [{"spend": 3000, "impressions": 30672, "clicks": 751, "orders": 17, "delivered": 17, "revenue": 8500}, {"spend": 3000, "impressions": 30672, "clicks": 608, "orders": 14, "delivered": 14, "revenue": 7000}, {"spend": 3000, "impressions": 41408, "clicks": 880, "orders": 20, "delivered": 20, "revenue": 10000}, {"spend": 3000, "impressions": 30672, "clicks": 694, "orders": 16, "delivered": 16, "revenue": 8000}, {"spend": 3000, "impressions": 41408, "clicks": 1071, "orders": 25, "delivered": 25, "revenue": 12500}]}], "matured": [{"clientName": "براند ملابس", "title": "نتيجة الحملة وهدف العميل", "event": "النتيجة من بيانات أيام الحملة اللي راجعتها بنفسك.", "platform": "tiktok", "daysRun": 2, "impressions": 85882, "clicks": 2612, "cpc": 2.2970903522205206, "orders": 30, "delivered": 30, "cpa": 200, "revenue": 10500, "roas": 1.75, "productCost": 5400, "adCost": 6000, "fee": 460, "feeFull": 2300, "bonus": 0, "serviceIncome": 0, "clientExpenses": 11860, "clientProfit": -1360, "profit": 260, "repChange": -2, "goalPct": 71, "targetTotal": 42, "targetRoas": 2.5, "analysis": ["راجعت الحملة يوم بيوم: يوم 1 جاب 17 طلب، يوم 2 جاب 13 طلب."], "repBreak": "هدف العميل 71% وربحه -1360 ج"}, {"clientName": "خدمة توصيل", "title": "نتيجة الحملة وهدف العميل", "event": "النتيجة من بيانات أيام الحملة اللي راجعتها بنفسك.", "platform": "whatsapp", "daysRun": 2, "impressions": 23662, "clicks": 273, "cpc": 3.663003663003663, "orders": 11, "delivered": 11, "cpa": 91, "revenue": 660, "roas": 0.66, "productCost": 385, "adCost": 1000, "fee": 130, "feeFull": 650, "bonus": 0, "serviceIncome": 0, "clientExpenses": 1515, "clientProfit": -855, "profit": 130, "repChange": -2, "goalPct": 18, "targetTotal": 80, "targetRoas": 2, "analysis": ["راجعت الحملة يوم بيوم: يوم 1 جاب 6 طلبات، يوم 2 جاب 5 طلبات."], "repBreak": "هدف العميل 18% وربحه -855 ج"}], "dayLedger": {"fees": 0, "bonus": 0, "creative": 0}, "dayResults": [], "totalOrders": 84, "totalRevenue": 24260, "totalClientProfit": -228, "owned": {}, "seasonPoints": 399, "openCamp": -1};
+var S;try{S=JSON.parse(localStorage.getItem("mediaBuyerGame")||"null")||RESUME;}catch(e){S=RESUME;}
+if(!S||S.version!==4){S=fresh();}
+var _needSeries=(S.running||[]).some(function(c){return !c.series;});
+if(_needSeries){S.running.forEach(function(c){ensureSeries(c);});try{localStorage.setItem("mediaBuyerGame",JSON.stringify(S));}catch(e){};}
+function save(){S.rev=(S.rev||0)+1;try{localStorage.setItem("mediaBuyerGame",JSON.stringify(S));}catch(e){};render();}
+function saveQuiet(){S.rev=(S.rev||0)+1;try{localStorage.setItem("mediaBuyerGame",JSON.stringify(S));}catch(e){};}
+function fmt(n){return Math.round(n).toLocaleString("ar-EG");}
+function money(n){return (n<0?"-":"")+fmt(Math.abs(n))+" ج";}
+function find(list,id){return list.filter(function(x){return x.id===id;})[0];}
+function nameOf(list,id){var x=find(list,id);return x?x.name:id;}
+function helpHtml(){
+return '<div class="mb-card"><h3>إزاي تكسب؟ اقرأ ده الأول</h3>'+
+'<p><b>هدفك تحقق أقصى نتيجة لهدف كل عميل بأقل تكلفة، وتبني وكالتك في 30 يوم برصيد بداية 500 ج.</b></p><ul>'+
+'<li><b>كل يوم 10 عملاء، تختار 3 بس تخدمهم.</b> قبل الاختيار بتشوف اسم النشاط ونوع التحدي بس، والبريف الكامل بيظهر بعد ما تختار. دي مخاطرة مقصودة: اختار بتنوع وما تحطش يومك كله في عميل واحد صعب.</li>'+
+'<li><b>العميل المهم نوعين:</b> ميزانية عالية مع استهداف صعب وأتعاب كبيرة، أو ميزانية قليلة مع تحدي كفاءة وتكلفة طلب لازم تفضل قليلة.</li>'+
+'<li><b>بعد الاختيار اقرأ البريف:</b> الهدف والمستهدف والجمهور والمنطقة ونقطة القوة والمشكلة والتحدي ومدة الحملة. طابق المنصة والمحتوى والاستهداف وهدف الحملة والميزانية مع البريف، مفيش اختيار صح لكل العملاء.</li>'+
+'<li><b>المنصة قرار حقيقي:</b> فيسبوك للمحلي والعائلات، إنستجرام للمنتج اللي شكله بيبيع، تيك توك للشباب والسعر الصغير، بحث جوجل للي بيدور بنية شراء، واتساب للطلب والحجز السريع.</li>'+
+'<li><b>في حملات بتستمر أكتر من يوم:</b> نتيجتها النهائية بتظهر بعد ما تخلص مدتها، وأتعابها بتتقبض وقتها. تكلفة المحتوى بتتدفع في الأول، فخلي بالك من سيولتك. الحملات الشغالة بتكمل في الخلفية وانت بتخدم عملاء جداد، وتقدر تزود ميزانيتها 20% أو توقفها بدري.</li>'+
+'<li><b>النتيجة بتتقاس على هدف العميل:</b> الطلبات والعائد وربح العميل الصافي بعد تكلفة المنتج والإعلان وأتعابك. مكسبك الأتعاب ومكافأة الأداء ناقص المحتوى ومصاريف يومك 150 ج.</li>'+
+'<li><b>طور شركتك:</b> اشتري موظفين وأجهزة ومعدات تصوير من زر شركتك. كل تطوير بيفتح خدمة إضافية تتميز بيها والعميل يدفع مقابلها، بس الموظفين ليهم مرتبات يومية.</li>'+
+'<li><b>مكسبك مربوط بمكسب العميل:</b> لو العميل خسر بتقبض 20% بس من أتعابك، ومفيش مكافأة أداء، وسمعتك تنزل حتى لو حققت طلبات كتير.</li>'+
+'<li><b>سمعتك وكاشك:</b> كل قرار بيأثر في نقاط سمعتك، وسمعتك بتحدد حدك الائتماني والكاش المتاح وأتعاب العملاء المهمين.</li>'+
+'<li><b>الأونلاين لاحقًا:</b> شركتك وسمعتك وخدماتك هما أساس المنافسة ضد لاعبين حقيقيين في مواسم وترتيب شركات. الترتيب الحالي نموذج محلي للتجربة.</li>'+
+'<li><b>الفوز:</b> بعد 30 يوم توصل لكاش 30,000 ج وسمعة 65 أو أكتر.</li></ul></div>';
+}
+function briefHtml(c){
+return '<div class="mb-row"><span>النشاط والمنتج</span><b>'+c.name+' — '+c.product+'</b></div>'+
+(c.vip?'<div class="mb-row"><span>نوع العميل</span><b>'+(c.vip==="high"?"عميل مهم: ميزانية عالية واستهداف صعب":"عميل مهم: ميزانية قليلة وتحدي كفاءة")+'</b></div>':'')+
+'<div class="mb-row"><span>هدف العميل</span><b>'+c.goal+'</b></div>'+
+'<div class="mb-row"><span>مدة الحملة</span><b>'+c.duration+(c.duration===1?" يوم، النتيجة النهاردة":" أيام، النتيجة بعد ما تخلص")+'</b></div>'+
+'<div class="mb-row"><span>مستهدف الحملة كلها</span><b>'+c.targetTotal+' طلب وعائد '+c.targetRoas+'x</b></div>'+
+'<div class="mb-row"><span>سعر البيع / تكلفة المنتج</span><b>'+money(c.price)+' / '+money(c.cost)+'</b></div>'+
+'<div class="mb-row"><span>هامش العميل في الطلب</span><b>'+money(c.price-c.cost)+'</b></div>'+
+'<div class="mb-row"><span>أتعابك عن الحملة</span><b>'+money(c.campaignFee)+'، ده الحد الأقصى وبيتقبض عند انتهائها لو العميل كسب، بحد أقصى 30% من ربحه قبل أتعابك عشان يفضل كسبان أكتر منك، ولو خسر بتقبض 20% بس ومفيش مكافأة وسمعتك تنزل</b></div>'+
+'<div class="mb-row"><span>الميزانية المقترحة</span><b>'+money(c.budgetHint)+' في اليوم</b></div>'+
+'<div class="mb-row"><span>الجمهور</span><b>'+c.audience+'</b></div>'+
+'<div class="mb-row"><span>المنطقة</span><b>'+c.area+'</b></div>'+
+'<div class="mb-row"><span>نقطة القوة</span><b>'+c.strength+'</b></div>'+
+'<div class="mb-row"><span>مشكلة سابقة</span><b>'+c.problem+'</b></div>'+
+'<div class="mb-row"><span>تحدي الحملة</span><b>'+c.challenge.name+': '+c.challenge.desc+'</b></div>'+
+(owned('analyst')?'<div class="mb-row"><span>تحليل المنافسين عندك بيقول</span><b>المنصة الأقرب لجمهور العميل: '+nameOf(PLATFORMS,c.best.platform)+'</b></div>':'')+
+(services().length?'<div class="mb-row"><span>خدماتك الإضافية للعميل ده</span><b>'+services().map(function(u){return u.service;}).join('، ')+' — دخل إضافي '+money(serviceIncome())+'</b></div>':'')+
+'<p class="mb-muted">مفاتيح أعلى نتيجة: منصة توصل لجمهور البريف، محتوى يبرز نقطة القوة ويعالج المشكلة والتحدي، استهداف على قد المنطقة، هدف حملة يطابق هدف العميل، وميزانية قريبة من المقترحة.</p>';
+}
+function optBtn(group,item,sel){return '<button class="mb-btn'+(sel===item.id?' sel':'')+'" data-g="'+group+'" data-v="'+item.id+'"><b>'+(sel===item.id?'✓ ':'')+item.name+'</b><br><span class="mb-muted">'+item.note+'</span></button>';}
+function resultCard(r){
+var h='<div class="mb-card"><h3>'+r.clientName+': '+r.title+'</h3><p>'+r.event+'</p>'+
+'<p><b>تحقيق هدف العميل: '+r.goalPct+'%</b> — '+r.orders+' طلب من مستهدف '+r.targetTotal+'، وعائد '+r.roas.toFixed(2)+'x من مستهدف '+r.targetRoas+'x، على '+nameOf(PLATFORMS,r.platform)+' لمدة '+r.daysRun+' يوم</p>'+
+'<div class="mb-bar"><div class="mb-fill" style="width:'+Math.min(100,r.goalPct)+'%"></div></div>';
+[["الوصول",fmt(r.impressions)],["النقرات",fmt(r.clicks)],["تكلفة النقرة",r.cpc.toFixed(2)+" ج"],["الطلبات",fmt(r.orders)],["طلبات مستلمة فعلًا",fmt(r.delivered)],["تكلفة الطلب",money(r.cpa)],["مبيعات العميل",money(r.revenue)],["تكلفة المنتجات","-"+money(r.productCost)],["تكلفة الإعلان","-"+money(r.adCost)],["أتعابك دفعها العميل","-"+money(r.fee)],["مكافأة أداء دفعها العميل ليك","-"+money(r.bonus)],["خدماتك الإضافية دفعها العميل","-"+money(r.serviceIncome||0)],["إجمالي مصاريف العميل",money(r.clientExpenses)],["ربح العميل الصافي",money(r.clientProfit)],["حسابك: أتعاب قبضتها","+"+money(r.fee)],["حسابك: مكافأة أداء قبضتها","+"+money(r.bonus)],["حسابك: خدمات إضافية قبضتها","+"+money(r.serviceIncome||0)],["صافي مكسبك من الحملة",(r.profit>=0?"+":"")+money(r.profit)],["السمعة",(r.repChange>=0?"+":"")+r.repChange]].forEach(function(x){h+='<div class="mb-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';});
+if(r.repBreak)h+='<p class="mb-muted">أتعابك وخدماتك ومكافأتك معًا بحد أقصى نصف ربح العميل قبل أتعابك: الأتعاب 30% والخدمات 15% والمكافأة 1% من المبيعات بحد أقصى 100 ج في اليوم و5% من ربحه، عشان العميل دايمًا يفضل كسبان أكتر منك، وبتتقبض بس لو العميل كسب والعائد ضعف تكلفة الإعلان على الأقل. علامة الناقص في حساب العميل معناها مصروف عليه، وهي دخل ليك في حسابك تحتها.</p>';
+ h+='<p class="mb-muted">نقاط سمعتك اتحددت من: '+r.repBreak+'.</p>';
+ h+='<h3>تحليل قراراتك</h3><ul>'+r.analysis.map(function(a){return '<li>'+a+'</li>';}).join("")+'</ul></div>';
+return h;
+}
+function render(){
+var h='<h2>ميديا باير: أول 30 يوم</h2><p class="mb-muted">10 عملاء كل يوم، اختار 3، وحقق أقصى نتيجة لهدف كل عميل.</p>';
+h+='<div class="mb-grid"><div class="mb-stat"><span class="mb-muted">اليوم</span><b>'+Math.min(S.day,30)+' / 30</b></div><div class="mb-stat"><span class="mb-muted">الكاش</span><b>'+money(S.cash)+'</b></div><div class="mb-stat"><span class="mb-muted">السمعة</span><b>'+S.rep+'</b></div></div>';
+h+='<div class="mb-row"><span>الكاش المتاح (مع حد ائتماني من سمعتك)</span><b>'+money(availableCash())+'</b></div><div class="mb-row"><span>شركتك</span><b>'+companyLevel()+' — '+services().length+' خدمة إضافية</b></div>';
+h+='<button class="mb-btn" id="mb-company" style="text-align:center">'+(S.showCompany?"اخفي شركتك وتطويرها":"شركتك: موظفين وأجهزة ومعدات وخدمات إضافية")+'</button>';
+if(S.showCompany)h+=companyHtml();
+h+='<button class="mb-btn" id="mb-help" style="text-align:center">'+(S.showHelp?"اخفي شرح اللعبة":"اشرحلي إزاي أحقق أعلى نتيجة")+'</button>';
+if(S.showHelp)h+=helpHtml();
+if(S.matured.length&&S.phase==="review"){
+h+='<h3>نتائج حملات خلصت</h3>';S.matured.forEach(function(r){h+=resultCard(r);});
+h+='<button class="mb-btn" id="mb-clear-matured" style="text-align:center">تمام، شفت النتائج</button>';
+}
+if(S.phase==="select"){
+h+='<h3>عملاء النهاردة: اختار 3 من 10</h3><p class="mb-muted">البريف الكامل بيظهر بعد الاختيار، ده جزء من التحدي. اخترت '+S.selected.length+' من 3.</p>';
+S.offers.forEach(function(c,i){
+var sel=S.selected.indexOf(i)>=0;
+h+='<button class="mb-btn'+(sel?' sel':'')+'" data-pick="'+i+'"><b>'+(sel?"✓ ":"")+c.name+'</b>'+(c.vip?' — <b>عميل مهم</b>':'')+'<br><span class="mb-muted">'+(c.vip==="high"?"تحدي: ميزانية عالية واستهداف صعب، أتعاب كبيرة":c.vip==="low"?"تحدي: ميزانية قليلة وكفاءة عالية":"عميل عادي، البريف بعد الاختيار")+'</span></button>';
+});
+h+='<button class="mb-btn mb-main" id="mb-confirm" '+(S.selected.length===3?'':'disabled style="opacity:.45"')+'>أكد اختيار الـ3 وافتح البريفات</button>';
+}
+if(S.phase==="setup"){
+var c=S.queue[S.current];
+h+='<p class="mb-muted">عميل '+(S.current+1)+' من 3 النهاردة</p><div class="mb-card"><h3>بريف العميل الكامل</h3>'+briefHtml(c)+'</div>';
+h+='<h3>1) المنصة المناسبة</h3>';PLATFORMS.forEach(function(x){h+=optBtn("platform",x,S.platform);});
+h+='<h3>2) ميزانية الإعلان اليومية</h3><p class="mb-muted">المقترحة '+money(c.budgetHint)+' في اليوم لمدة '+c.duration+' يوم. العميل بيدفع الميزانية، والصرف الزيادة بياكل ربحه.</p><div class="mb-grid">';
+[300,500,1000,2000,3000,5000].forEach(function(b){h+='<button class="mb-btn'+(S.budget===b?' sel':'')+'" data-budget="'+b+'" style="text-align:center">'+money(b)+(b===c.budgetHint?'<br><span class="mb-muted">المقترحة</span>':'')+'</button>';});
+h+='</div><h3>3) المحتوى الإعلاني</h3>';CREATIVE.forEach(function(x){h+=optBtn("creative",x,S.creative);});
+h+='<h3>4) الاستهداف</h3>';TARGET.forEach(function(x){h+=optBtn("target",x,S.target);});
+h+='<h3>5) هدف الحملة</h3>';OBJECTIVE.forEach(function(x){h+=optBtn("objective",x,S.objective);});
+h+='<button class="mb-btn mb-main" id="mb-run">'+(c.duration===1?"شغّل الحملة وشوف النتيجة":"اطلق الحملة، النتيجة بعد "+c.duration+" أيام")+'</button>';
+}
+if(S.phase==="result"&&S.result){
+if(S.result.pending){
+h+='<div class="mb-card"><h3>الحملة انطلقت</h3><p>'+S.result.clientName+' على '+nameOf(PLATFORMS,S.result.platform)+' بميزانية '+money(S.result.dailyBudget)+' في اليوم لمدة '+S.result.duration+' أيام. النتيجة النهائية وأتعابك هتظهر آخر يوم '+S.result.maturityDay+' من اللعب. تكلفة المحتوى اتدفعت دلوقتي: '+money(S.result.creativeCost)+'.</p><p class="mb-muted">الحملة هتكمل في الخلفية وانت بتخدم عملاء جداد، وتقدر تزود ميزانيتها أو توقفها من شاشة اختيار العملاء.</p></div>';
+}else{h+=resultCard(S.result);}
+h+='<button class="mb-btn mb-main" id="mb-next">'+(S.current<2?"العميل اللي بعده":"اقفل اليوم وشوف الملخص")+'</button>';
+}
+if(S.phase==="summary"){
+var d=S.dayLedger,dayProfit=d.fees+d.bonus-d.creative-150-salaries();
+h+='<div class="mb-card"><h3>ملخص يوم '+S.day+'</h3>';
+S.dayResults.forEach(function(r){h+='<div class="mb-row"><span>'+r.clientName+'</span><b>'+(r.pending?"شغالة، نتيجتها يوم "+r.maturityDay:"هدف العميل "+r.goalPct+"%، ربحه "+money(r.clientProfit))+'</b></div>';});
+[["أتعاب قبضتها النهاردة",money(d.fees)],["مكافآت أداء",money(d.bonus)],["تكاليف محتوى","-"+money(d.creative)],["مصاريف يومك","-"+money(150)],["مرتبات الموظفين","-"+money(salaries())],["صافي اليوم",(dayProfit>=0?"+":"")+money(dayProfit)],["الكاش دلوقتي",money(S.cash)],["حملات لسه شغالة",S.running.length+" حملة"]].forEach(function(x){h+='<div class="mb-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';});
+h+='</div>';
+h+='<button class="mb-btn mb-main" id="mb-newday">'+(S.day>=30?"شوف النتيجة النهائية":"ابدأ يوم "+(S.day+1))+'</button>';
+if(S.matured.length){h+='<h3>حملات خلصت النهاردة</h3>';S.matured.forEach(function(r){h+=resultCard(r);});}
+
+}
+if(S.phase==="end"){
+var win=S.cash>=30000&&S.rep>=65;
+h+='<div class="mb-card"><h3>'+(win?"وكالتك نجحت":"الشهر خلص")+'</h3><p>'+(win?"اخترت عملاءك صح وحققت أهدافهم وكبرت الوكالة.":"راجع اختيار العملاء ومطابقة المنصة والمحتوى والاستهداف للبريف، وجرب شهر جديد.")+'</p>';
+h+='<div class="mb-row"><span>الكاش النهائي</span><b>'+money(S.cash)+'</b></div><div class="mb-row"><span>السمعة</span><b>'+S.rep+'</b></div><div class="mb-row"><span>إجمالي الطلبات</span><b>'+fmt(S.totalOrders)+'</b></div><div class="mb-row"><span>مبيعات العملاء</span><b>'+money(S.totalRevenue)+'</b></div><div class="mb-row"><span>أرباح العملاء الصافية</span><b>'+money(S.totalClientProfit)+'</b></div></div>';
+h+='<button class="mb-btn mb-main" id="mb-restart">العب شهر جديد</button>';
+}
+if(S.phase==="review"){
+h+='<h3>تقرير بداية يوم '+S.day+': الحملات القديمة أولًا</h3><p class="mb-muted">راجع نتائج الحملات اللي خلصت، وافتح تقرير كل حملة شغالة وحدد استمرار أو زيادة أو إيقاف، وبعدين ابدأ اختيارات عملاء النهاردة.</p>';
+if(!S.running.length)h+='<p class="mb-muted">مفيش حملات شغالة من أيام فاتت.</p>';
+S.running.forEach(function(camp,i){
+var left=camp.maturityDay-S.day+1;
+h+='<button class="mb-btn'+(S.openCamp===i?' sel':'')+'" data-campopen="'+i+'"><b>حملة '+camp.client.name+'</b><br><span class="mb-muted">على '+nameOf(PLATFORMS,camp.platform)+'، باقي عليها '+left+' يوم، قرارك الحالي: '+(camp.action==="scale"?"زيادة 20%":camp.action==="stop"?"إيقاف اليوم":"استمرار")+' — اضغط لفتح التقرير</span></button>';
+if(S.openCamp===i){
+h+=campReview(camp);
+h+='<div class="mb-grid"><button class="mb-btn'+(camp.action==="keep"?' sel':'')+'" data-camp="'+i+'" data-act="keep" style="text-align:center">استمرار</button>'+
+'<button class="mb-btn'+(camp.action==="scale"?' sel':'')+'" data-camp="'+i+'" data-act="scale" style="text-align:center">زيادة 20%</button>'+
+'<button class="mb-btn'+(camp.action==="stop"?' sel':'')+'" data-camp="'+i+'" data-act="stop" style="text-align:center">إيقاف اليوم</button></div>';
+}
+});
+h+='<p class="mb-muted">القرار بيتنفذ آخر اليوم: الزيادة بترفع صرف الأيام اللي باقية 20% وطلباتها حوالي 10% بس بسبب التكرار، والإيقاف بيقفل الحملة بنتيجة الأيام اللي عدت.</p>';
+h+='<button class="mb-btn mb-main" id="mb-start-choices">خلصت المراجعة، ابدأ اختيارات عملاء يوم '+S.day+'</button>';
+}
+h+='<button class="mb-btn" id="mb-reset" style="text-align:center">إعادة البدء من اليوم الأول</button>';
+document.getElementById("mb-app").innerHTML=h;
+}
+function simulate(camp,daysRun,totalBudget){
+var c=camp.client,pl=find(PLATFORMS,camp.platform),cr=find(CREATIVE,camp.creative),tg=find(TARGET,camp.target),ob=find(OBJECTIVE,camp.objective);
+var match={platform:camp.platform===c.best.platform,creative:camp.creative===c.best.creative,target:camp.target===c.best.target,objective:camp.objective===c.best.objective};
+var matchCount=(match.platform?1:0)+(match.creative?1:0)+(match.target?1:0)+(match.objective?1:0);
+var matchMul=0.55+matchCount*0.16;
+var budgetRatio=camp.dailyBudget/c.budgetHint;
+var budgetMul=budgetRatio<0.6?0.8:budgetRatio<=1.6?1:budgetRatio<=2.5?0.85:0.6;
+var luck=0.85+Math.random()*0.35,event="الحملة مشيت حسب قراءتك للبريف وقراراتك.",eventMul=1;
+var roll=Math.random();
+if(roll<0.12){event="المحتوى انتشر فجأة، والوصول زاد من غير تكلفة إضافية.";eventMul=1.35;}
+else if(roll<0.24){event="منافس رفع المزاد، فتكلفة الوصول عليت.";eventMul=0.72;}
+else if(roll<0.32){event="الحساب الإعلاني اتراجع ساعات، والحملة وقفت جزء من الوقت.";eventMul=0.58;}
+var cpm=c.cpm*tg.cpm*pl.cpm;
+if(c.challenge.id==="auction")cpm*=1.3;
+if(c.challenge.id==="season")cpm*=1.15;
+var impressions=totalBudget/cpm*1000*eventMul;
+var ctr=cr.ctr*pl.ctr*(match.creative?1.25:0.85);
+if(owned("editor")&&(camp.creative==="reel"||camp.creative==="ugc"))ctr*=1.2;
+if(owned("phone_cam")&&(camp.creative==="reel"||camp.creative==="ugc"))ctr*=1.15;
+if(owned("camera_kit"))ctr*=1.25;
+if(daysRun>=4)ctr*=0.9;
+var clicks=impressions*ctr*luck;
+var convRate=0.016*c.demand*tg.conv*ob.conv*pl.conv*matchMul*budgetMul;
+if(c.challenge.id==="season")convRate*=1.3;
+if(c.challenge.id==="slowreply"&&camp.objective==="msg"&&camp.platform!=="whatsapp"&&!owned("reply_staff"))convRate*=0.75;
+if(owned("analyst"))convRate*=1.05;
+if(owned("laptop"))convRate*=1.05;
+if(owned("tracking"))convRate*=1.1;
+if(c.challenge.id==="landing"&&camp.objective==="sales")convRate*=0.8;
+if(c.challenge.id==="reviews"&&camp.creative!=="ugc")convRate*=0.8;
+if(c.challenge.id==="narrowarea"&&camp.target==="broad")convRate*=0.7;
+if(daysRun>=2)convRate*=1.08;
+var orders=Math.max(0,Math.round(clicks*convRate));
+var targetTotal=Math.round(c.targetTotal*daysRun/c.duration);
+orders=Math.min(orders,Math.round(targetTotal*1.6));
+if(c.challenge.id==="stock")orders=Math.min(orders,Math.round(targetTotal*1.3));
+var delivered=c.challenge.id==="cod"?Math.round(orders*0.8):orders;
+var revenue=delivered*c.price,roas=revenue/totalBudget;
+var productCost=delivered*c.cost;
+var gross=revenue-productCost-totalBudget;
+var svc=gross>0?Math.min(serviceIncome(),Math.round(gross*0.15)):0;
+var feePaid=Math.round(c.campaignFee*((owned("account_mgr")||owned("office"))?1.1:1));
+if(gross>0)feePaid=Math.min(feePaid,Math.round(gross*0.3/10)*10);
+var profitBeforeBonus=gross-svc-feePaid;
+if(profitBeforeBonus<0){feePaid=Math.round(c.campaignFee*0.2);svc=0;profitBeforeBonus=gross-feePaid;}
+var bonus=profitBeforeBonus>0&&roas>=2?Math.min(100*daysRun,revenue*0.01,gross*0.05):0;
+var clientExpenses=productCost+totalBudget+feePaid+bonus+svc;
+var clientProfit=revenue-clientExpenses;
+var profit=feePaid+bonus+svc-camp.creativeCost;
+var goalPct=Math.round(Math.min(120,(orders/Math.max(1,targetTotal)*0.8+Math.min(1,roas/c.targetRoas)*0.2)*100));
+var repChange=clientProfit<0?(goalPct>=75?-1:-2):goalPct>=110&&c.vip?2:goalPct>=100?1:0;
+if(repChange<0&&owned("account_mgr"))repChange=-1;
+var repBreak="هدف العميل "+goalPct+"% وربحه "+money(clientProfit)+" وقرارات مطابقة للبريف "+matchCount+" من 4";
+var analysis=[];
+analysis.push(match.platform?"المنصة ("+pl.name+") وصلت لجمهور البريف صح.":"المنصة ("+pl.name+") ما كانتش الأنسب. الأقرب لجمهور العميل كانت "+nameOf(PLATFORMS,c.best.platform)+".");
+analysis.push(match.creative?"المحتوى ("+cr.name+") طابق نقطة قوة البريف.":"المحتوى ("+cr.name+") ما طابقش البريف. الأنسب كان "+nameOf(CREATIVE,c.best.creative)+" لأن: "+c.strength);
+analysis.push(match.target?"الاستهداف ("+tg.name+") على قد الجمهور والمنطقة.":"الاستهداف ("+tg.name+") ضيّع جزء من الميزانية. الأنسب كان "+nameOf(TARGET,c.best.target)+".");
+analysis.push(match.objective?"هدف الحملة ("+ob.name+") طابق هدف العميل: "+c.goal+".":"هدف الحملة ("+ob.name+") ما خدمش هدف العميل ("+c.goal+"). الأنسب كان "+nameOf(OBJECTIVE,c.best.objective)+".");
+analysis.push("تحدي الحملة كان: "+c.challenge.name+". "+c.challenge.desc);
+if(feePaid<c.campaignFee)analysis.push(clientProfit<0?"العميل خسر، فقبضت 20% بس من أتعابك ("+money(feePaid)+" من "+money(c.campaignFee)+") ومفيش مكافأة أداء، وسمعتك نزلت. مكسبك مربوط بمكسب العميل.":"أتعابك اتحددت بـ30% من ربح العميل قبل أتعابك ("+money(feePaid)+" بدل "+money(c.campaignFee)+") عشان العميل يفضل كسبان أكتر منك.");
+analysis.push(budgetMul===1?"الميزانية اليومية كانت قريبة من المقترحة، فتكلفة الطلب فضلت متوازنة.":budgetRatio<0.6?"الميزانية كانت أقل بكتير من المقترحة، فالوصول ما كفاش للمستهدف.":"الميزانية كانت أعلى من المقترحة، فالتكرار على نفس الجمهور رفع تكلفة الطلب.");
+return{clientName:c.name,title:goalPct>=100?"حققت هدف العميل":"نتيجة الحملة وهدف العميل",event:event,platform:camp.platform,daysRun:daysRun,impressions:impressions,clicks:clicks,cpc:clicks?totalBudget/clicks:0,orders:orders,delivered:delivered,cpa:orders?totalBudget/orders:totalBudget,revenue:revenue,roas:roas,productCost:productCost,adCost:totalBudget,fee:feePaid,feeFull:c.campaignFee,bonus:bonus,serviceIncome:svc,clientExpenses:clientExpenses,clientProfit:clientProfit,profit:profit,repChange:repChange,goalPct:goalPct,targetTotal:targetTotal,targetRoas:c.targetRoas,analysis:analysis,repBreak:repBreak};
+}
+
+function ensureSeries(camp){
+ if(camp.series&&camp.series.length)return;
+ camp.series=[];
+ for(var i=0;i<camp.client.duration;i++){
+  var r=simulate(camp,1,camp.dailyBudget);
+  camp.series.push({spend:camp.dailyBudget,impressions:Math.round(r.impressions),clicks:Math.round(r.clicks),orders:r.orders,delivered:r.delivered,revenue:r.revenue});
+ }
+}
+function campReview(camp){
+ ensureSeries(camp);
+ var elapsed=S.phase==="summary"?S.day-camp.startDay+1:S.day-camp.startDay;
+ elapsed=Math.max(0,Math.min(camp.client.duration,elapsed));
+ var done=camp.series.slice(0,elapsed);
+ var sum=function(k){return done.reduce(function(a,m){return a+m[k];},0);};
+ var spend=sum("spend"),orders=sum("orders"),delivered=sum("delivered"),revenue=sum("revenue"),clicks=sum("clicks"),imp=sum("impressions");
+ var c=camp.client,remaining=c.duration-elapsed;
+ var targetSoFar=c.targetOrders*elapsed,pace=targetSoFar?orders/targetSoFar:0;
+ var cpa=orders?spend/orders:0,targetCpa=c.budgetHint/c.targetOrders,breakEven=c.price-c.cost;
+ var forecastOrders=elapsed?Math.round(orders/elapsed*c.duration):0;
+ var forecastRevenue=forecastOrders*c.price,forecastSpend=spend+remaining*camp.dailyBudget;
+ var forecastGross=forecastRevenue-forecastOrders*c.cost-forecastSpend;
+ var needPerDay=remaining?Math.max(0,Math.ceil((c.targetTotal-orders)/remaining)):0;
+ var rec,why;
+ if(!elapsed){rec="استمرار";why="لسه مفيش يوم كامل اتقاس، القرار الصح بعد أول يوم بيانات.";}
+ else if(cpa>breakEven||forecastGross<0){rec="إيقاف اليوم";why="تكلفة الطلب أعلى من هامش العميل أو التوقع النهائي خسارة، فكل يوم زيادة بيكبر الخسارة.";}
+ else if(pace>=0.9&&cpa<=targetCpa){rec="زيادة 20%";why="الوتيرة قريبة من المستهدف وتكلفة الطلب في الحد الصح، فالزيادة ممكن تكبر النتيجة من غير ما تحرق الهامش.";}
+ else{rec="استمرار";why="الأرقام لسه في منطقة آمنة بس مش قوية كفاية للزيادة، اديها يوم كمان واقرأ الاتجاه.";}
+ var h='<div class="mb-card"><h3>مراجعة حملة: '+c.name+'</h3>'+
+ '<div class="mb-row"><span>المنصة والمدة</span><b>'+nameOf(PLATFORMS,camp.platform)+'، عدى '+elapsed+' من '+c.duration+' أيام، باقي '+remaining+'</b></div>'+
+ '<div class="mb-row"><span>الصرف لحد دلوقتي</span><b>'+money(spend)+' من '+money(camp.dailyBudget*c.duration)+'</b></div>'+
+ '<div class="mb-row"><span>الوصول والنقرات</span><b>'+fmt(imp)+' وصول، '+fmt(clicks)+' نقرة، CTR '+(imp?(clicks/imp*100).toFixed(2):0)+'%</b></div>'+
+ '<div class="mb-row"><span>الطلبات</span><b>'+orders+' من مستهدف '+targetSoFar+' لحد دلوقتي ('+Math.round(pace*100)+'% من الوتيرة)، مستلمة '+delivered+'</b></div>'+
+ '<div class="mb-row"><span>تكلفة الطلب</span><b>'+money(cpa)+'، المستهدفة '+money(targetCpa)+'، وحد التعادل '+money(breakEven)+'</b></div>'+
+ '<div class="mb-row"><span>مبيعات العميل والعائد</span><b>'+money(revenue)+'، ROAS '+(spend?(revenue/spend).toFixed(2):0)+' والمستهدف '+c.targetRoas+'</b></div>'+
+ '<div class="mb-row"><span>ربح العميل قبل أتعابك لحد دلوقتي</span><b>'+money(revenue-delivered*c.cost-spend)+'</b></div>';
+ done.forEach(function(m,i){
+  h+='<div class="mb-row"><span>يوم '+(i+1)+' من الحملة</span><b>صرف '+money(m.spend)+'، '+m.orders+' طلب، تكلفة طلب '+money(m.orders?m.spend/m.orders:0)+'، مبيعات '+money(m.revenue)+'</b></div>';
+ });
+ if(done.length>=2){var a=done[done.length-2],b=done[done.length-1];
+  h+='<div class="mb-row"><span>اتجاه آخر يوم</span><b>الطلبات '+(b.orders>=a.orders?"زادت":"قلت")+' من '+a.orders+' لـ'+b.orders+'، وتكلفة الطلب من '+money(a.orders?a.spend/a.orders:0)+' لـ'+money(b.orders?b.spend/b.orders:0)+'</b></div>';}
+ h+='<div class="mb-row"><span>التوقع لو كملت بنفس الوتيرة</span><b>'+forecastOrders+' طلب من '+c.targetTotal+'، مبيعات '+money(forecastRevenue)+'، ربح عميل قبل أتعابك '+money(forecastGross)+'</b></div>'+
+ '<div class="mb-row"><span>المطلوب لتحقيق المستهدف</span><b>'+(remaining?needPerDay+' طلب في اليوم اللي باقي':'الحملة خلصت')+'</b></div>'+
+ '<p><b>التوصية: '+rec+'</b> — '+why+'</p></div>';
+ return h;
+}
+function settleSeries(camp,daysRun){
+ ensureSeries(camp);
+ var done=camp.series.slice(0,daysRun);
+ var sum=function(k){return done.reduce(function(a,m){return a+m[k];},0);};
+ var totalBudget=sum("spend"),orders=sum("orders"),delivered=sum("delivered"),revenue=sum("revenue");
+ var c=camp.client,roas=totalBudget?revenue/totalBudget:0,productCost=delivered*c.cost;
+ var gross=revenue-productCost-totalBudget;
+ var svc=gross>0?Math.min(serviceIncome(),Math.round(gross*0.15)):0;
+ var feePaid=Math.round(c.campaignFee*((owned("account_mgr")||owned("office"))?1.1:1));
+ if(gross>0)feePaid=Math.min(feePaid,Math.round(gross*0.3/10)*10);
+ var profitBeforeBonus=gross-svc-feePaid;
+ if(profitBeforeBonus<0){feePaid=Math.round(c.campaignFee*0.2);svc=0;profitBeforeBonus=gross-feePaid;}
+ var bonus=profitBeforeBonus>0&&roas>=2?Math.min(100*daysRun,revenue*0.01,gross*0.05):0;
+ var clientExpenses=productCost+totalBudget+feePaid+bonus+svc,clientProfit=revenue-clientExpenses;
+ var targetTotal=Math.round(c.targetTotal*daysRun/c.duration);
+ var goalPct=Math.round(Math.min(120,(orders/Math.max(1,targetTotal)*0.8+Math.min(1,roas/c.targetRoas)*0.2)*100));
+ var repChange=clientProfit<0?(goalPct>=75?-1:-2):goalPct>=110&&c.vip?2:goalPct>=100?1:0;
+ if(repChange<0&&owned("account_mgr"))repChange=-1;
+ var r={clientName:c.name,title:goalPct>=100?"حققت هدف العميل":"نتيجة الحملة وهدف العميل",event:"النتيجة من بيانات أيام الحملة اللي راجعتها بنفسك.",platform:camp.platform,daysRun:daysRun,impressions:sum("impressions"),clicks:sum("clicks"),cpc:sum("clicks")?totalBudget/sum("clicks"):0,orders:orders,delivered:delivered,cpa:orders?totalBudget/orders:totalBudget,revenue:revenue,roas:roas,productCost:productCost,adCost:totalBudget,fee:feePaid,feeFull:c.campaignFee,bonus:bonus,serviceIncome:svc,clientExpenses:clientExpenses,clientProfit:clientProfit,profit:feePaid+bonus+svc-camp.creativeCost,repChange:repChange,goalPct:goalPct,targetTotal:targetTotal,targetRoas:c.targetRoas,analysis:["راجعت الحملة يوم بيوم: "+done.map(function(m,i){return "يوم "+(i+1)+" جاب "+m.orders+" طلب بصرف "+money(m.spend);}).join("، ")+"."],repBreak:"هدف العميل "+goalPct+"% وربحه "+money(clientProfit)};
+ S.cash+=r.fee+r.bonus+svc;S.seasonPoints+=r.goalPct;S.dayLedger.fees+=r.fee+svc;S.dayLedger.bonus+=r.bonus;
+ S.rep=Math.max(0,Math.min(100,S.rep+r.repChange));S.totalOrders+=orders;S.totalRevenue+=revenue;S.totalClientProfit+=clientProfit;
+ return r;
+}
+function settle(camp,daysRun,totalBudget){
+var r=simulate(camp,daysRun,totalBudget);
+S.cash+=r.fee+r.bonus+(r.serviceIncome||0);S.seasonPoints+=r.goalPct;
+S.dayLedger.fees+=r.fee+(r.serviceIncome||0);S.dayLedger.bonus+=r.bonus;
+S.rep=Math.max(0,Math.min(100,S.rep+r.repChange));
+S.totalOrders+=r.orders;S.totalRevenue+=r.revenue;S.totalClientProfit+=r.clientProfit;
+return r;
+}
+function launch(){
+if(S.phase!=="setup")return;
+var c=S.queue[S.current],cr=find(CREATIVE,S.creative);
+var creativeCost=Math.round(cr.cost*(owned("designer")?0.5:1)*(owned("studio")?0.7:1));
+var camp={client:c,platform:S.platform,creative:S.creative,target:S.target,objective:S.objective,dailyBudget:S.budget,creativeCost:creativeCost,startDay:S.day,maturityDay:S.day+c.duration-1,action:"keep",scaledDays:0};
+S.cash-=creativeCost;S.dayLedger.creative+=creativeCost;
+if(c.duration===1){
+var r=settle(camp,1,S.budget);S.result=r;S.dayResults.push(r);
+}else{
+ensureSeries(camp);S.running.push(camp);
+var pending={pending:true,clientName:c.name,platform:S.platform,dailyBudget:S.budget,duration:c.duration,maturityDay:camp.maturityDay,creativeCost:creativeCost};
+S.result=pending;S.dayResults.push(pending);
+}
+S.phase="result";save();
+}
+function closeDay(){
+S.cash-=150+salaries();
+if(S.cash<0)S.cash-=Math.round(-S.cash*0.02);
+var still=[];
+S.running.forEach(function(camp){
+ if(camp.action==="stop"||camp.maturityDay<=S.day){
+  var daysRun=Math.min(camp.client.duration,S.day-camp.startDay+1);
+  S.matured.push(settleSeries(camp,daysRun));
+ }else{
+  if(camp.action==="scale"){camp.scaledDays+=1;ensureSeries(camp);var from=S.day-camp.startDay+1;for(var i=from;i<camp.series.length;i++){var m=camp.series[i];m.spend=Math.round(m.spend*1.2);m.impressions=Math.round(m.impressions*1.15);m.clicks=Math.round(m.clicks*1.12);m.orders=Math.round(m.orders*1.1);m.delivered=Math.round(m.delivered*1.1);m.revenue=m.delivered*camp.client.price;}}
+  camp.action="keep";still.push(camp);
+ }
+});
+S.running=still;S.phase="summary";save();
+}
+function bind(){
+document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){var i=+b.dataset.pick;var at=S.selected.indexOf(i);if(at>=0)S.selected.splice(at,1);else if(S.selected.length<3)S.selected.push(i);save();};});
+document.querySelectorAll("[data-camp]").forEach(function(b){b.onclick=function(){S.running[+b.dataset.camp].action=b.dataset.act;save();};});
+document.querySelectorAll("[data-budget]").forEach(function(b){b.onclick=function(){S.budget=+b.dataset.budget;save();};});
+document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){S[b.dataset.g]=b.dataset.v;save();};});
+document.querySelectorAll("[data-buy]").forEach(function(b){b.onclick=function(){var u=find(UPGRADES,b.dataset.buy);if(!u||owned(u.id)||availableCash()<u.cost)return;S.cash-=u.cost;S.owned[u.id]=true;if(u.id==="studio"||u.id==="office")S.rep=Math.min(100,S.rep+5);save();};});
+var co=document.getElementById("mb-company");if(co)co.onclick=function(){S.showCompany=!S.showCompany;save();};
+var hp=document.getElementById("mb-help");if(hp)hp.onclick=function(){S.showHelp=!S.showHelp;save();};
+var cm=document.getElementById("mb-clear-matured");if(cm)cm.onclick=function(){S.matured=[];save();};
+var cf=document.getElementById("mb-confirm");if(cf)cf.onclick=function(){if(S.selected.length!==3)return;S.queue=S.selected.map(function(i){return S.offers[i];});S.current=0;S.budget=S.queue[0].budgetHint;S.phase="setup";S.showHelp=false;save();};
+var r=document.getElementById("mb-run");if(r)r.onclick=launch;
+var n=document.getElementById("mb-next");if(n)n.onclick=function(){window.scrollTo(0,0);if(S.current<2){S.current+=1;S.budget=S.queue[S.current].budgetHint;S.phase="setup";save();}else closeDay();};
+var nd=document.getElementById("mb-newday");if(nd)nd.onclick=function(){window.scrollTo(0,0);
+ if(S.day>=30){S.phase="end";}
+ else{S.day+=1;S.offers=offers(S.day,S.rep);S.selected=[];S.queue=[];S.current=0;S.result=null;S.dayResults=[];S.dayLedger={fees:0,bonus:0,creative:0};S.phase="select";}
+ save();};
+var re=document.getElementById("mb-restart");if(re)re.onclick=function(){S=fresh();save();};
+var rs=document.getElementById("mb-reset");if(rs)rs.onclick=function(){window.scrollTo(0,0);S=fresh();save();};
+}
+
+document.getElementById("mb-app").addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest("button"):null;if(!b||b.disabled)return;
+ if(b.dataset.g){S[b.dataset.g]=b.dataset.v;
+  document.querySelectorAll('[data-g="'+b.dataset.g+'"]').forEach(function(x){x.classList.toggle("sel",x===b);var t=x.querySelector("b");if(t)t.textContent=(x===b?"✓ ":"")+t.textContent.replace(/^✓ /,"");});
+  saveQuiet();return;}
+ if(b.dataset.budget){S.budget=+b.dataset.budget;
+  document.querySelectorAll("[data-budget]").forEach(function(x){x.classList.toggle("sel",x===b);});
+  saveQuiet();return;}
+ if(b.dataset.pick!==undefined&&b.dataset.pick!==""){var i=+b.dataset.pick,at=S.selected.indexOf(i);
+  if(at>=0)S.selected.splice(at,1);else if(S.selected.length<3)S.selected.push(i);save();return;}
+ if(b.dataset.camp!==undefined&&b.dataset.camp!==""){S.running[+b.dataset.camp].action=b.dataset.act;
+  document.querySelectorAll('[data-camp="'+b.dataset.camp+'"]').forEach(function(x){x.classList.toggle("sel",x===b);});
+  saveQuiet();return;}
+ if(b.dataset.campopen!==undefined&&b.dataset.campopen!==""){var oi=+b.dataset.campopen;S.openCamp=S.openCamp===oi?-1:oi;save();return;}
+ if(b.dataset.buy){var u=find(UPGRADES,b.dataset.buy);if(!u||owned(u.id)||availableCash()<u.cost)return;
+  S.cash-=u.cost;S.owned[u.id]=true;if(u.id==="studio"||u.id==="office")S.rep=Math.min(100,S.rep+5);save();return;}
+ switch(b.id){
+  case "mb-company":S.showCompany=!S.showCompany;save();break;
+  case "mb-help":S.showHelp=!S.showHelp;save();break;
+  case "mb-clear-matured":S.matured=[];save();break;
+  case "mb-confirm":if(S.selected.length!==3)return;S.queue=S.selected.map(function(i){return S.offers[i];});S.current=0;S.budget=S.queue[0].budgetHint;S.phase="setup";S.showHelp=false;save();break;
+  case "mb-run":launch();break;
+  case "mb-next":if(S.current<2){S.current+=1;S.budget=S.queue[S.current].budgetHint;S.phase="setup";save();}else closeDay();break;
+  case "mb-newday":if(S.day>=30){S.phase="end";}else{S.day+=1;S.offers=offers(S.day,S.rep);S.selected=[];S.queue=[];S.current=0;S.result=null;S.dayResults=[];S.dayLedger={fees:0,bonus:0,creative:0};S.phase="review";S.openCamp=-1;}save();break;
+  case "mb-start-choices":if(!S.offers||!S.offers.length)S.offers=offers(S.day,S.rep);S.matured=[];S.openCamp=-1;S.phase="select";save();break;
+  case "mb-restart":case "mb-reset":S=fresh();save();break;
+ }
+});
+
+render();
+})();
+</script>
+</div>
+
+</body>
+</html>
