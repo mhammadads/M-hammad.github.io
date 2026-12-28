@@ -193,7 +193,7 @@ if(r.repBreak)h+='<p class="mb-muted">أتعابك وخدماتك ومكافأت
 return h;
 }
 function render(){
-var h='<h2>ميديا باير: أول 30 يوم</h2><p class="mb-muted">إصدار 0.00.000</p><p class="mb-muted">10 عملاء كل يوم، اختار 3، وحقق أقصى نتيجة لهدف كل عميل.</p>';
+var h='<h2>ميديا باير: أول 30 يوم</h2><p class="mb-muted">إصدار 0.00.001</p><p class="mb-muted">10 عملاء كل يوم، اختار 3، وحقق أقصى نتيجة لهدف كل عميل.</p>';
 h+='<div class="mb-grid"><div class="mb-stat"><span class="mb-muted">اليوم</span><b>'+Math.min(S.day,30)+' / 30</b></div><div class="mb-stat"><span class="mb-muted">الكاش</span><b>'+money(S.cash)+'</b></div><div class="mb-stat"><span class="mb-muted">السمعة</span><b>'+S.rep+'</b></div></div>';
 h+='<div class="mb-row"><span>الكاش المتاح (مع حد ائتماني من سمعتك)</span><b>'+money(availableCash())+'</b></div><div class="mb-row"><span>شركتك</span><b>'+companyLevel()+' — '+services().length+' خدمة إضافية</b></div>';
 h+='<button class="mb-btn" id="mb-company" style="text-align:center">'+(S.showCompany?"اخفي شركتك وتطويرها":"شركتك: موظفين وأجهزة ومعدات وخدمات إضافية")+'</button>';
@@ -488,5 +488,29 @@ render();
 </script>
 </div>
 
+<div id="mb-login" style="max-width:560px;margin:10px auto;padding:0 14px"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+var GOOGLE_CLIENT_ID=""; /* ضع معرف عميل جوجل هنا */
+function mbUser(){try{return JSON.parse(localStorage.getItem("mediaBuyerUser")||"null");}catch(e){return null;}}
+function mbLoginHtml(){
+ var u=mbUser(),el=document.getElementById("mb-login");if(!el)return;
+ if(u){el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:10px 14px;color:#f1f5f9"><span>مسجل دخول: '+u.email+' — تقدمك محفوظ على حسابك</span><button id="mb-logout" style="background:none;border:1px solid #475569;color:#f1f5f9;border-radius:8px;padding:6px 10px;cursor:pointer">تسجيل خروج</button></div>';
+  document.getElementById("mb-logout").onclick=function(){localStorage.removeItem("mediaBuyerUser");location.reload();};return;}
+ el.innerHTML='<div style="background:#1e293b;border:1px solid #475569;border-radius:12px;padding:12px 14px;color:#f1f5f9"><p style="margin:0 0 8px">سجل دخولك بجيميل عشان تقدمك يتحفظ على حسابك.</p><div id="mb-gbtn"></div>'+(GOOGLE_CLIENT_ID?"":'<p style="color:#94a3b8;font-size:13px;margin:8px 0 0">تسجيل الدخول هيتفعل أول ما يتحط معرف عميل جوجل، ولحد وقتها تقدمك محفوظ على الجهاز ده.</p>')+'</div>';
+ if(GOOGLE_CLIENT_ID&&window.google&&google.accounts){
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:function(r){
+   try{var p=JSON.parse(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+   localStorage.setItem("mediaBuyerUser",JSON.stringify({email:p.email,name:p.name||""}));
+   var saved=localStorage.getItem("mediaBuyerGame:"+p.email);
+   if(saved)localStorage.setItem("mediaBuyerGame",saved);
+   location.reload();}catch(e){}
+  }});
+  google.accounts.id.renderButton(document.getElementById("mb-gbtn"),{theme:"filled_blue",size:"large",text:"signin_with",locale:"ar"});
+ }
+}
+window.addEventListener("load",function(){setTimeout(mbLoginHtml,600);});
+setInterval(function(){var u=mbUser();if(u){var g=localStorage.getItem("mediaBuyerGame");if(g)localStorage.setItem("mediaBuyerGame:"+u.email,g);}},3000);
+</script>
 </body>
 </html>
